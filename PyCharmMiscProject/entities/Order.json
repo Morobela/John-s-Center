@@ -1,0 +1,139 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "order_number": {
+      "type": "string",
+      "title": "Order Number"
+    },
+
+    "user_email": {
+      "type": "string",
+      "format": "email",
+      "title": "Customer Email"
+    },
+
+    "user_name": {
+      "type": "string",
+      "title": "Customer Name"
+    },
+
+    "customer_id_number": {
+      "type": "string",
+      "title": "Customer ID Number"
+    },
+
+    "phone_number": {
+      "type": "string",
+      "title": "Phone Number"
+    },
+
+    "shipping_address": {
+      "type": "string",
+      "title": "Shipping Address"
+    },
+
+    "items": {
+      "type": "array",
+      "title": "Order Items",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+
+          "product_name": {
+            "type": "string"
+          },
+
+          "product_image": {
+            "type": "string",
+            "format": "uri"
+          },
+
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+
+          "color": {
+            "type": "string"
+          },
+
+          "storage": {
+            "type": "string"
+          }
+        },
+
+        "required": [
+          "product_id",
+          "product_name",
+          "price",
+          "quantity"
+        ]
+      }
+    },
+
+    "total_amount": {
+      "type": "number",
+      "minimum": 0,
+      "title": "Total Amount"
+    },
+
+    "status": {
+      "type": "string",
+      "title": "Order Status",
+      "enum": [
+        "pending",
+        "payment_uploaded",
+        "confirmed",
+        "shipped",
+        "delivered",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+
+    "payment_method": {
+      "type": "string",
+      "title": "Payment Method"
+    },
+
+    "payment_proof_url": {
+      "type": "string",
+      "format": "uri",
+      "title": "Payment Proof URL"
+    },
+
+    "admin_notes": {
+      "type": "string",
+      "title": "Admin Notes"
+    },
+
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+    },
+
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+    }
+  },
+
+  "required": [
+    "order_number",
+    "user_email",
+    "items",
+    "total_amount",
+    "status"
+  ]
+}

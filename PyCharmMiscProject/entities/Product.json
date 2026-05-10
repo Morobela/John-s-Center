@@ -1,0 +1,104 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Product Name"
+    },
+    "model": {
+      "type": "string",
+      "title": "Model"
+    },
+    "price": {
+      "type": "number",
+      "title": "Price (ZAR)"
+    },
+    "original_price": {
+      "type": "number",
+      "title": "Original Price (ZAR)"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "storage": {
+      "type": "string",
+      "title": "Storage",
+      "enum": [
+        "64GB",
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ]
+    },
+    "color": {
+      "type": "string",
+      "title": "Color"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Image URL"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category",
+      "enum": [
+        "iPhone 16 Series",
+        "iPhone 15 Series",
+        "iPhone 14 Series",
+        "iPhone 13 Series",
+        "iPhone 12 Series",
+        "iPhone 11 Series",
+        "iPhone X Series",
+        "iPhone 8 Series",
+        "iPhone 7 Series",
+        "Accessories"
+      ]
+    },
+    "condition": {
+      "type": "string",
+      "title": "Condition",
+      "enum": [
+        "Brand New",
+        "Pre-Owned"
+      ],
+      "default": "Brand New"
+    },
+    "is_featured": {
+      "type": "boolean",
+      "title": "Featured",
+      "default": false
+    },
+    "in_stock": {
+      "type": "boolean",
+      "title": "In Stock",
+      "default": true
+    },
+    "specs": {
+      "type": "object",
+      "title": "Specifications",
+      "properties": {
+        "chip": {
+          "type": "string"
+        },
+        "display": {
+          "type": "string"
+        },
+        "camera": {
+          "type": "string"
+        },
+        "battery": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "name",
+    "price",
+    "image_url",
+    "category"
+  ]
+}

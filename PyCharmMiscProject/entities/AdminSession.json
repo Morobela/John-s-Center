@@ -1,0 +1,28 @@
+{
+  "name": "AdminSession",
+  "type": "object",
+  "properties": {
+    "admin_name": {
+      "type": "string",
+      "title": "Admin Name"
+    },
+    "id_number": {
+      "type": "string",
+      "title": "ID Number"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "User Email"
+    },
+    "is_active": {
+      "type": "boolean",
+      "title": "Active",
+      "default": true
+    }
+  },
+  "required": [
+    "admin_name",
+    "id_number",
+    "user_email"
+  ]
+}
